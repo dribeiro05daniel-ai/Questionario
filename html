@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Questionário - Uso de Medicamentos</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    max-width: 700px;
+}
+h2 {
+    text-align: center;
+}
+.question {
+    margin-bottom: 15px;
+}
+button {
+    padding: 12px;
+    background-color: #25D366;
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Questionário – Uso Correto de Medicamentos</h2>
+
+<form id="quizForm">
+
+Nome: <input type="text" id="nome"><br><br>
+
+<div id="questions"></div>
+
+<button type="button" onclick="enviarWhatsApp()">Enviar Respostas pelo WhatsApp</button>
+
+</form>
+
+<script>
+
+const perguntas = [
+"O que deve ser feito antes de tomar um medicamento?",
+"Medicamentos devem ser guardados:",
+"É correto tomar medicamento sem prescrição?",
+"Antibióticos devem ser:",
+"Misturar medicamentos sem orientação pode:",
+"Medicamentos vencidos devem ser:",
+"É correto compartilhar medicamentos?",
+"A dose correta deve ser:",
+"Crianças podem tomar medicamentos de adultos?",
+"O uso incorreto pode causar:",
+"A automedicação é:",
+"É importante verificar:",
+"Medicamentos devem ser ingeridos com:",
+"Se esquecer uma dose:",
+"Remédios devem ficar:",
+"É correto alterar a dose sozinho?",
+"O médico deve ser consultado:",
+"Efeitos colaterais devem ser:",
+"Uso correto ajuda a:",
+"Bula serve para:"
+];
+
+const opcoes = [
+["Ler a bula", "Tomar sem ler"],
+["Local seguro", "Qualquer lugar"],
+["Sim", "Não"],
+["Até o fim", "Parar antes"],
+["Causar riscos", "Não causa nada"],
+["Descartar corretamente", "Usar mesmo assim"],
+["Sim", "Não"],
+["Recomendada", "Qualquer dose"],
+["Sim", "Não"],
+["Problemas de saúde", "Nada"],
+["Arriscada", "Segura"],
+["Validade", "Cor"],
+["Água", "Refrigerante"],
+["Seguir orientação", "Tomar duas"],
+["Fora do alcance", "Ao alcance"],
+["Sim", "Não"],
+["Sempre necessário", "Nunca"],
+["Comunicados", "Ignorados"],
+["Melhorar saúde", "Piorar"],
+["Informar uso", "Jogar fora"]
+];
+
+const container = document.getElementById("questions");
+
+perguntas.forEach((pergunta, i) => {
+    let div = document.createElement("div");
+    div.classList.add("question");
+
+    let html = `<strong>${i+1}. ${pergunta}</strong><br>`;
+
+    opcoes[i].forEach(op => {
+        html += `<input type="radio" name="q${i}" value="${op}"> ${op}<br>`;
+    });
+
+    div.innerHTML = html;
+    container.appendChild(div);
+});
+
+function enviarWhatsApp() {
+    let nome = document.getElementById("nome").value;
+    let mensagem = "📋 Questionário - Uso de Medicamentos%0A%0A";
+    mensagem += "Nome: " + nome + "%0A%0A";
+
+    perguntas.forEach((pergunta, i) => {
+        let resposta = document.querySelector(`input[name="q${i}"]:checked`);
+        mensagem += (i+1) + ". " + (resposta ? resposta.value : "Não respondeu") + "%0A";
+    });
+
+    let numero = "55SEUNUMEROAQUI"; // Ex: 5599999999999
+    let url = `https://wa.me/${numero}?text=${mensagem}`;
+
+    window.open(url, '_blank');
+}
+
+</script>
+
+</body>
+</html>
